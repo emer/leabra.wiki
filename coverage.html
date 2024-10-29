@@ -3214,16 +3214,16 @@ import (
         "cogentcore.org/core/enums"
 )
 
-var _ActionsValues = []Actions{0, 1, 2}
+var _ActionsValues = []Actions{0, 1, 2, 3, 4}
 
 // ActionsN is the highest valid value for type Actions, plus one.
-const ActionsN Actions = 3
+const ActionsN Actions = 5
 
-var _ActionsValueMap = map[string]Actions{`Store`: 0, `Ignore`: 1, `Recall`: 2}
+var _ActionsValueMap = map[string]Actions{`Store1`: 0, `Store2`: 1, `Ignore`: 2, `Recall1`: 3, `Recall2`: 4}
 
-var _ActionsDescMap = map[Actions]string{0: ``, 1: ``, 2: ``}
+var _ActionsDescMap = map[Actions]string{0: ``, 1: ``, 2: ``, 3: ``, 4: ``}
 
-var _ActionsMap = map[Actions]string{0: `Store`, 1: `Ignore`, 2: `Recall`}
+var _ActionsMap = map[Actions]string{0: `Store1`, 1: `Store2`, 2: `Ignore`, 3: `Recall1`, 4: `Recall2`}
 
 // String returns the string representation of this Actions value.
 func (i Actions) String() string <span class="cov0" title="0">{ return enums.String(i, _ActionsMap) }</span>
@@ -3338,13 +3338,6 @@ var ParamSets = params.Sets{
                                 "Layer.Act.Clamp.Range.Min": "-1",
                                 "Layer.Act.Clamp.Range.Max": "1",
                         }},
-                {Sel: ".PFCMntDToOut", Desc: "PFC Deep -&gt; PFC fixed",
-                        Params: params.Params{
-                                "Path.Learn.Learn": "false",
-                                "Path.WtInit.Mean": "0.8",
-                                "Path.WtInit.Var":  "0",
-                                "Path.WtInit.Sym":  "false",
-                        }},
                 {Sel: ".PFCMntDToOut", Desc: "PFC MntD -&gt; PFC Out fixed",
                         Params: params.Params{
                                 "Path.Learn.Learn": "false",
@@ -3352,9 +3345,9 @@ var ParamSets = params.Sets{
                                 "Path.WtInit.Var":  "0",
                                 "Path.WtInit.Sym":  "false",
                         }},
-                {Sel: ".FmPFCOutD", Desc: "If multiple stripes, PFC OutD needs to be strong b/c avg act says weak",
+                {Sel: ".FmPFCOutD", Desc: "PFC OutD needs to be strong b/c avg act says weak",
                         Params: params.Params{
-                                "Path.WtScale.Abs": "1", // increase in proportion to number of stripes
+                                "Path.WtScale.Abs": "4",
                         }},
                 {Sel: ".PFCFixed", Desc: "Input -&gt; PFC",
                         Params: params.Params{
@@ -3365,7 +3358,7 @@ var ParamSets = params.Sets{
                         }},
                 {Sel: ".MatrixPath", Desc: "Matrix learning",
                         Params: params.Params{
-                                "Path.Learn.Lrate":         "0.04", // .04 &gt; .1
+                                "Path.Learn.Lrate":         "0.04", // .04 &gt; .1 &gt; .02
                                 "Path.WtInit.Var":          "0.1",
                                 "Path.Trace.GateNoGoPosLR": "1",    // 0.1 default
                                 "Path.Trace.NotGatedLR":    "0.7",  // 0.7 default
@@ -3376,8 +3369,8 @@ var ParamSets = params.Sets{
                 {Sel: ".MatrixLayer", Desc: "exploring these options",
                         Params: params.Params{
                                 "Layer.Act.XX1.Gain":       "100",
-                                "Layer.Inhib.Layer.Gi":     "1.9",
-                                "Layer.Inhib.Layer.FB":     "0.5",
+                                "Layer.Inhib.Layer.Gi":     "2.2", // 2.2 &gt; 1.8 &gt; 2.4
+                                "Layer.Inhib.Layer.FB":     "1",   // 1 &gt; .5
                                 "Layer.Inhib.Pool.On":      "true",
                                 "Layer.Inhib.Pool.Gi":      "2.1", // def 1.9
                                 "Layer.Inhib.Pool.FB":      "0",
@@ -3388,19 +3381,19 @@ var ParamSets = params.Sets{
                         }},
                 {Sel: "#GPiThal", Desc: "defaults also set automatically by layer but included here just to be sure",
                         Params: params.Params{
-                                "Layer.Inhib.Layer.Gi":     "1.8",
-                                "Layer.Inhib.Layer.FB":     "1", // was 0.5
+                                "Layer.Inhib.Layer.Gi":     "1.8", // 1.8 &gt; 2.0
+                                "Layer.Inhib.Layer.FB":     "1",   // 1.0 &gt; 0.5
                                 "Layer.Inhib.Pool.On":      "false",
                                 "Layer.Inhib.ActAvg.Init":  ".2",
                                 "Layer.Inhib.ActAvg.Fixed": "true",
                                 "Layer.Act.Dt.GTau":        "3",
                                 "Layer.GPiGate.GeGain":     "3",
-                                "Layer.GPiGate.NoGo":       "1",   // 1.25?
-                                "Layer.GPiGate.Thr":        "0.2", // 0.25?
+                                "Layer.GPiGate.NoGo":       "1.25", // was 1 default
+                                "Layer.GPiGate.Thr":        "0.25", // .2 default
                         }},
                 {Sel: "#GPeNoGo", Desc: "GPe is a regular layer -- needs special params",
                         Params: params.Params{
-                                "Layer.Inhib.Layer.Gi":     "2.4", // 2.4 &gt; 2.2 &gt; 1.8
+                                "Layer.Inhib.Layer.Gi":     "2.4", // 2.4 &gt; 2.2 &gt; 1.8 &gt; 2.6
                                 "Layer.Inhib.Layer.FB":     "0.5",
                                 "Layer.Inhib.Layer.FBTau":  "3", // otherwise a bit jumpy
                                 "Layer.Inhib.Pool.On":      "false",
@@ -3444,8 +3437,8 @@ var ParamSets = params.Sets{
                         }},
                 {Sel: "#RWPred", Desc: "keep it guessing",
                         Params: params.Params{
-                                "Layer.RW.PredRange.Min": "0.01", // increasing to .05, .95 can be useful for harder tasks
-                                "Layer.RW.PredRange.Max": "0.99",
+                                "Layer.RW.PredRange.Min": "0.05", // single most important param!  was .01 -- need penalty..
+                                "Layer.RW.PredRange.Max": "0.95",
                         }},
         },
 }
@@ -3583,12 +3576,12 @@ func (ss *Sim) ConfigNet(net *leabra.Network) <span class="cov0" title="0">{
         da.Name = "SNc"
 
         inp := net.AddLayer2D("Input", 1, 4, leabra.InputLayer)
-        ctrl := net.AddLayer2D("CtrlInput", 1, 3, leabra.InputLayer)
+        ctrl := net.AddLayer2D("CtrlInput", 1, 5, leabra.InputLayer)
         out := net.AddLayer2D("Output", 1, 4, leabra.TargetLayer)
         hid := net.AddLayer2D("Hidden", 7, 7, leabra.SuperLayer)
 
         // args: nY, nMaint, nOut, nNeurBgY, nNeurBgX, nNeurPfcY, nNeurPfcX
-        mtxGo, mtxNoGo, gpe, gpi, cin, pfcMnt, pfcMntD, pfcOut, pfcOutD := net.AddPBWM("", 1, 1, 1, 1, 3, 1, 4)
+        mtxGo, mtxNoGo, gpe, gpi, cin, pfcMnt, pfcMntD, pfcOut, pfcOutD := net.AddPBWM("", 4, 2, 2, 1, 5, 1, 4)
         _ = gpe
         _ = gpi
         _ = pfcMnt
@@ -3797,7 +3790,7 @@ func (ss *Sim) ApplyReward(train bool) <span class="cov0" title="0">{
         }</span> else<span class="cov0" title="0"> {
                 en = ss.Envs.ByMode(etime.Test).(*SIREnv)
         }</span>
-        <span class="cov0" title="0">if en.Act != Recall </span><span class="cov0" title="0">{ // only reward on recall trials!
+        <span class="cov0" title="0">if en.Act != Recall1 &amp;&amp; en.Act != Recall2 </span><span class="cov0" title="0">{ // only reward on recall trials!
                 return
         }</span>
         <span class="cov0" title="0">out := ss.Net.LayerByName("Output")
@@ -4059,9 +4052,11 @@ import (
 type Actions int32 //enums:enum
 
 const (
-        Store Actions = iota
+        Store1 Actions = iota
+        Store2
         Ignore
-        Recall
+        Recall1
+        Recall2
 )
 
 // SIREnv implements the store-ignore-recall task
@@ -4085,9 +4080,12 @@ type SIREnv struct {
         Stim int
 
         // current stimulus being maintained
-        Maint int
+        Maint1 int
 
-        // input pattern with stim
+        // current stimulus being maintained
+        Maint2 int
+
+        // stimulus input pattern
         Input tensor.Float64
 
         // input pattern with action
@@ -4100,7 +4098,7 @@ type SIREnv struct {
         Reward tensor.Float64
 
         // trial is the step counter within epoch
-        Trial env.Counter `view:"inline"`
+        Trial env.Counter `display:"inline"`
 }
 
 func (ev *SIREnv) Label() string <span class="cov0" title="0">{ return ev.Name }</span>
@@ -4131,6 +4129,10 @@ func (ev *SIREnv) State(element string) tensor.Tensor <span class="cov0" title="
         <span class="cov0" title="0">return nil</span>
 }
 
+func (ev *SIREnv) Actions() env.Elements <span class="cov0" title="0">{
+        return nil
+}</span>
+
 // StimStr returns a letter string rep of stim (A, B...)
 func (ev *SIREnv) StimStr(stim int) string <span class="cov0" title="0">{
         return string([]byte{byte('A' + stim)})
@@ -4138,14 +4140,15 @@ func (ev *SIREnv) StimStr(stim int) string <span class="cov0" title="0">{
 
 // String returns the current state as a string
 func (ev *SIREnv) String() string <span class="cov0" title="0">{
-        return fmt.Sprintf("%s_%s_mnt_%s_rew_%g", ev.Act, ev.StimStr(ev.Stim), ev.StimStr(ev.Maint), ev.Reward.Values[0])
+        return fmt.Sprintf("%s_%s_mnt1_%s_mnt2_%s_rew_%g", ev.Act, ev.StimStr(ev.Stim), ev.StimStr(ev.Maint1), ev.StimStr(ev.Maint2), ev.Reward.Values[0])
 }</span>
 
 func (ev *SIREnv) Init(run int) <span class="cov0" title="0">{
         ev.Trial.Scale = etime.Trial
         ev.Trial.Init()
         ev.Trial.Cur = -1 // init state -- key so that first Step() = 0
-        ev.Maint = -1
+        ev.Maint1 = -1
+        ev.Maint2 = -1
 }</span>
 
 // SetState sets the input, output states
@@ -4153,7 +4156,7 @@ func (ev *SIREnv) SetState() <span class="cov0" title="0">{
         ev.CtrlInput.SetZeros()
         ev.CtrlInput.Values[ev.Act] = 1
         ev.Input.SetZeros()
-        if ev.Act != Recall </span><span class="cov0" title="0">{
+        if ev.Act != Recall1 &amp;&amp; ev.Act != Recall2 </span><span class="cov0" title="0">{
                 ev.Input.Values[ev.Stim] = 1
         }</span>
         <span class="cov0" title="0">ev.Output.SetZeros()
@@ -4176,22 +4179,33 @@ func (ev *SIREnv) SetReward(netout int) bool <span class="cov0" title="0">{
 func (ev *SIREnv) StepSIR() <span class="cov0" title="0">{
         for </span><span class="cov0" title="0">{
                 ev.Act = Actions(rand.Intn(int(ActionsN)))
-                if ev.Act == Store &amp;&amp; ev.Maint &gt;= 0 </span><span class="cov0" title="0">{ // already full
+                if ev.Act == Store1 &amp;&amp; ev.Maint1 &gt;= 0 </span><span class="cov0" title="0">{ // already full
                         continue</span>
                 }
-                <span class="cov0" title="0">if ev.Act == Recall &amp;&amp; ev.Maint &lt; 0 </span><span class="cov0" title="0">{ // nothign
+                <span class="cov0" title="0">if ev.Act == Recall1 &amp;&amp; ev.Maint1 &lt; 0 </span><span class="cov0" title="0">{ // nothing
+                        continue</span>
+                }
+                <span class="cov0" title="0">if ev.Act == Store2 &amp;&amp; ev.Maint2 &gt;= 0 </span><span class="cov0" title="0">{ // already full
+                        continue</span>
+                }
+                <span class="cov0" title="0">if ev.Act == Recall2 &amp;&amp; ev.Maint2 &lt; 0 </span><span class="cov0" title="0">{ // nothing
                         continue</span>
                 }
                 <span class="cov0" title="0">break</span>
         }
         <span class="cov0" title="0">ev.Stim = rand.Intn(ev.NStim)
         switch ev.Act </span>{
-        case Store:<span class="cov0" title="0">
-                ev.Maint = ev.Stim</span>
+        case Store1:<span class="cov0" title="0">
+                ev.Maint1 = ev.Stim</span>
+        case Store2:<span class="cov0" title="0">
+                ev.Maint2 = ev.Stim</span>
         case Ignore:<span class="cov0" title="0"></span>
-        case Recall:<span class="cov0" title="0">
-                ev.Stim = ev.Maint
-                ev.Maint = -1</span>
+        case Recall1:<span class="cov0" title="0">
+                ev.Stim = ev.Maint1
+                ev.Maint1 = -1</span>
+        case Recall2:<span class="cov0" title="0">
+                ev.Stim = ev.Maint2
+                ev.Maint2 = -1</span>
         }
         <span class="cov0" title="0">ev.SetState()</span>
 }
