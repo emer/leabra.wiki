@@ -93,7 +93,7 @@
 				
 				<option value="file18">github.com/emer/leabra/v2/leabra/helpers.go (0.0%)</option>
 				
-				<option value="file19">github.com/emer/leabra/v2/leabra/hip.go (4.8%)</option>
+				<option value="file19">github.com/emer/leabra/v2/leabra/hip.go (4.7%)</option>
 				
 				<option value="file20">github.com/emer/leabra/v2/leabra/inhib.go (78.0%)</option>
 				
@@ -1768,6 +1768,18 @@ func (ss *Sim) ConfigNet(net *leabra.Network) <span class="cov0" title="0">{
         ca3.PlaceAbove(dg)
         ca1.PlaceRightOf(ca3, 2)
 
+        in.Doc = "Input represents cortical processing areas for different sensory modalities, semantic categories, etc, organized into pools. It is pre-compressed in this model, to simplify and allow one-to-one projections into the EC."
+
+        ecin.Doc = "Entorhinal Cortex (EC) input layer is the superficial layer 2 that receives from the cortex and projects into the hippocampus. It has compressed representations of cortical inputs."
+
+        ecout.Doc = "Entorhinal Cortex (EC) output layer is the deep layers that are bidirectionally connected to the CA1, and communicate hippocampal recall back out to the cortex, while also training the CA1 to accurately represent the EC inputs"
+
+        ca1.Doc = "CA (Cornu Ammonis = Ammon's horn) area 1, receives from CA3 and drives recalled memory output to ECout"
+
+        ca3.Doc = "CA (Cornu Ammonis = Ammon's horn) area 3, receives inputs from ECin and DG, and is the primary site of memory encoding. Recurrent self-connections drive pattern completion of full memory representations from partial cues, along with connections to CA1 that drive memory output."
+
+        dg.Doc = "Dentate Gyruns, which receives broad inputs from ECin and has highly sparse, pattern separated representations, which drive more separated representations in CA3"
+
         net.Build()
         net.Defaults()
         ss.ApplyParams()
@@ -1828,9 +1840,8 @@ func (ss *Sim) ConfigLoops() <span class="cov0" title="0">{
         ls.Stacks[etime.Train].OnInit.Add("Init", func() </span><span class="cov0" title="0">{ ss.Init() }</span>)
         <span class="cov0" title="0">ls.Stacks[etime.Test].OnInit.Add("Init", func() </span><span class="cov0" title="0">{ ss.TestInit() }</span>)
 
-        <span class="cov0" title="0">for m, _ := range ls.Stacks </span><span class="cov0" title="0">{
-                stack := ls.Stacks[m]
-                stack.Loops[etime.Trial].OnStart.Add("ApplyInputs", func() </span><span class="cov0" title="0">{
+        <span class="cov0" title="0">for _, st := range ls.Stacks </span><span class="cov0" title="0">{
+                st.Loops[etime.Trial].OnStart.Add("ApplyInputs", func() </span><span class="cov0" title="0">{
                         ss.ApplyInputs()
                 }</span>)
         }
@@ -1892,8 +1903,8 @@ func (ss *Sim) ConfigLoops() <span class="cov0" title="0">{
         ls.Stacks[etime.Train].OnInit.Add("GUI-Init", func() </span><span class="cov0" title="0">{ ss.GUI.UpdateWindow() }</span>)
         <span class="cov0" title="0">ls.Stacks[etime.Test].OnInit.Add("GUI-Init", func() </span><span class="cov0" title="0">{ ss.GUI.UpdateWindow() }</span>)
 
-        <span class="cov0" title="0">ss.Loops = ls</span>
-        // mpi.Println(man.DocString())
+        <span class="cov0" title="0">ss.Loops = ls
+        fmt.Println(ls.DocString())</span>
 }
 
 // ApplyInputs applies input patterns from given environment.
@@ -2323,6 +2334,7 @@ func (ss *Sim) ConfigGUI() <span class="cov0" title="0">{
         ss.GUI.CycleUpdateInterval = 10
 
         nv := ss.GUI.AddNetView("Network")
+        nv.Options.Raster.Max = 100
         nv.Options.MaxRecs = 300
         nv.SetNet(ss.Net)
         ss.ViewUpdate.Config(nv, etime.Phase, etime.Phase)
@@ -2806,9 +2818,7 @@ func (ss *Sim) ConfigLoops() <span class="cov0" title="0">{
         leabra.LooperStdPhases(ls, &amp;ss.Context, ss.Net, 75, 99)                // plus phase timing
         leabra.LooperSimCycleAndLearn(ls, ss.Net, &amp;ss.Context, &amp;ss.ViewUpdate) // std algo code
 
-        ls.Stacks[etime.Train].OnInit.Add("Init", func() </span><span class="cov0" title="0">{
-                ss.Init()
-        }</span>)
+        ls.Stacks[etime.Train].OnInit.Add("Init", func() </span><span class="cov0" title="0">{ ss.Init() }</span>)
 
         <span class="cov0" title="0">for m, _ := range ls.Stacks </span><span class="cov0" title="0">{
                 st := ls.Stacks[m]
@@ -6688,16 +6698,20 @@ func (net *Network) ConfigLoopsHip(ctx *Context, ls *looper.Stacks) <span class=
                 <span class="cov0" title="0">net.GScaleFromAvgAct()
                 net.InitGInc()</span>
         })
-        <span class="cov0" title="0">ls.AddEventAllModes(etime.Cycle, "HipPlusPhase:Start", 75, func() </span><span class="cov0" title="0">{
-                ca1FromECin.WtScale.Abs = 1
-                ca1FromCa3.WtScale.Abs = 0
-                if ctx.Mode == etime.Train </span><span class="cov0" title="0">{
-                        ecin.UnitValues(&amp;tmpValues, "Act", 0)
-                        ecout.ApplyExt1D32(tmpValues)
-                }</span>
-                <span class="cov0" title="0">net.GScaleFromAvgAct()
-                net.InitGInc()</span>
-        })
+        <span class="cov0" title="0">for _, st := range ls.Stacks </span><span class="cov0" title="0">{
+                ev := st.Loops[etime.Cycle].EventByCounter(75)
+                ev.OnEvent.Prepend("HipPlusPhase:Start", func() bool </span><span class="cov0" title="0">{
+                        ca1FromECin.WtScale.Abs = 1
+                        ca1FromCa3.WtScale.Abs = 0
+                        if ctx.Mode == etime.Train </span><span class="cov0" title="0">{
+                                ecin.UnitValues(&amp;tmpValues, "Act", 0)
+                                ecout.ApplyExt1D32(tmpValues)
+                        }</span>
+                        <span class="cov0" title="0">net.GScaleFromAvgAct()
+                        net.InitGInc()
+                        return true</span>
+                })
+        }
 }
 </pre>
 		
