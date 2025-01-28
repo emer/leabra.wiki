@@ -212,12 +212,12 @@ import (
         "os"
         "time"
 
-        "cogentcore.org/core/base/randx"
         "cogentcore.org/core/base/timer"
-        "cogentcore.org/core/tensor/table"
+        "cogentcore.org/lab/base/randx"
         "github.com/emer/emergent/v2/params"
         "github.com/emer/emergent/v2/patgen"
         "github.com/emer/emergent/v2/paths"
+        "github.com/emer/etensor/tensor/table"
         "github.com/emer/leabra/v2/leabra"
 )
 
@@ -438,14 +438,13 @@ import (
         "log"
         "os"
 
-        "cogentcore.org/core/base/mpi"
-        "cogentcore.org/core/base/randx"
         "cogentcore.org/core/core"
         "cogentcore.org/core/enums"
         "cogentcore.org/core/icons"
         "cogentcore.org/core/math32/vecint"
-        "cogentcore.org/core/tensor/table"
         "cogentcore.org/core/tree"
+        "cogentcore.org/lab/base/mpi"
+        "cogentcore.org/lab/base/randx"
         "github.com/emer/emergent/v2/econfig"
         "github.com/emer/emergent/v2/egui"
         "github.com/emer/emergent/v2/elog"
@@ -457,6 +456,7 @@ import (
         "github.com/emer/emergent/v2/netview"
         "github.com/emer/emergent/v2/params"
         "github.com/emer/emergent/v2/paths"
+        "github.com/emer/etensor/tensor/table"
         "github.com/emer/leabra/v2/leabra"
 )
 
@@ -1240,10 +1240,10 @@ package main
 import (
         "fmt"
 
-        "cogentcore.org/core/base/randx"
-        "cogentcore.org/core/tensor"
+        "cogentcore.org/lab/base/randx"
         "github.com/emer/emergent/v2/env"
         "github.com/emer/emergent/v2/etime"
+        "github.com/emer/etensor/tensor"
 )
 
 // FSAEnv generates states in a finite state automaton (FSA) which is a
@@ -1417,14 +1417,11 @@ import (
         "strings"
 
         "cogentcore.org/core/base/errors"
-        "cogentcore.org/core/base/randx"
         "cogentcore.org/core/core"
         "cogentcore.org/core/enums"
         "cogentcore.org/core/icons"
-        "cogentcore.org/core/plot/plotcore"
-        "cogentcore.org/core/tensor/stats/split"
-        "cogentcore.org/core/tensor/table"
         "cogentcore.org/core/tree"
+        "cogentcore.org/lab/base/randx"
         "github.com/emer/emergent/v2/econfig"
         "github.com/emer/emergent/v2/egui"
         "github.com/emer/emergent/v2/elog"
@@ -1437,6 +1434,9 @@ import (
         "github.com/emer/emergent/v2/params"
         "github.com/emer/emergent/v2/patgen"
         "github.com/emer/emergent/v2/paths"
+        "github.com/emer/etensor/plot/plotcore"
+        "github.com/emer/etensor/tensor/stats/split"
+        "github.com/emer/etensor/tensor/table"
         "github.com/emer/leabra/v2/leabra"
 )
 
@@ -2414,16 +2414,14 @@ import (
         "log"
         "os"
 
-        "cogentcore.org/core/base/mpi"
-        "cogentcore.org/core/base/randx"
         "cogentcore.org/core/core"
         "cogentcore.org/core/enums"
         "cogentcore.org/core/icons"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/math32/vecint"
-        "cogentcore.org/core/tensor"
-        "cogentcore.org/core/tensor/table"
         "cogentcore.org/core/tree"
+        "cogentcore.org/lab/base/mpi"
+        "cogentcore.org/lab/base/randx"
         "github.com/emer/emergent/v2/econfig"
         "github.com/emer/emergent/v2/egui"
         "github.com/emer/emergent/v2/elog"
@@ -2436,6 +2434,8 @@ import (
         "github.com/emer/emergent/v2/params"
         "github.com/emer/emergent/v2/patgen"
         "github.com/emer/emergent/v2/paths"
+        "github.com/emer/etensor/tensor"
+        "github.com/emer/etensor/tensor/table"
         "github.com/emer/leabra/v2/leabra"
 )
 
@@ -3269,12 +3269,12 @@ package main
 import (
         "fmt"
 
-        "cogentcore.org/core/base/randx"
         "cogentcore.org/core/core"
         "cogentcore.org/core/enums"
         "cogentcore.org/core/icons"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/tree"
+        "cogentcore.org/lab/base/randx"
         "github.com/emer/emergent/v2/econfig"
         "github.com/emer/emergent/v2/egui"
         "github.com/emer/emergent/v2/elog"
@@ -4030,9 +4030,9 @@ import (
         "fmt"
         "math/rand"
 
-        "cogentcore.org/core/tensor"
         "github.com/emer/emergent/v2/env"
         "github.com/emer/emergent/v2/etime"
+        "github.com/emer/etensor/tensor"
 )
 
 // Actions are SIR actions
@@ -4586,9 +4586,9 @@ private:
 package leabra
 
 import (
-        "cogentcore.org/core/base/randx"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/math32/minmax"
+        "cogentcore.org/lab/base/randx"
         "github.com/emer/leabra/v2/chans"
         "github.com/emer/leabra/v2/knadapt"
         "github.com/emer/leabra/v2/nxx1"
@@ -4794,7 +4794,7 @@ func (ac *ActParams) VmFromG(nrn *Neuron) <span class="cov8" title="1">{
         if ac.Noise.Type == VmNoise </span><span class="cov0" title="0">{
                 nwVm += nrn.Noise
         }</span>
-        <span class="cov8" title="1">nrn.Vm = ac.VmRange.ClipValue(nwVm)</span>
+        <span class="cov8" title="1">nrn.Vm = ac.VmRange.ClampValue(nwVm)</span>
 }
 
 // GeThrFromG computes the threshold for Ge based on all other conductances,
@@ -4859,7 +4859,7 @@ func (ac *ActParams) HardClamp(nrn *Neuron) <span class="cov8" title="1">{
         if ac.Noise.Type == ActNoise </span><span class="cov0" title="0">{
                 ext += nrn.Noise
         }</span>
-        <span class="cov8" title="1">clmp := ac.Clamp.Range.ClipValue(ext)
+        <span class="cov8" title="1">clmp := ac.Clamp.Range.ClampValue(ext)
         nrn.Act = clmp + nrn.Noise
         nrn.ActLrn = clmp
         nrn.Vm = ac.XX1.Thr + nrn.Act/ac.XX1.Gain
@@ -6392,8 +6392,8 @@ package leabra
 import (
         "fmt"
 
-        "cogentcore.org/core/base/mpi"
         "cogentcore.org/core/core"
+        "cogentcore.org/lab/base/mpi"
         "github.com/emer/emergent/v2/ecmd"
 )
 
@@ -6899,10 +6899,10 @@ import (
         "log"
         "math/rand"
 
-        "cogentcore.org/core/base/randx"
         "cogentcore.org/core/enums"
         "cogentcore.org/core/math32"
-        "cogentcore.org/core/tensor"
+        "cogentcore.org/lab/base/randx"
+        "github.com/emer/etensor/tensor"
 )
 
 //////////////////////////////////////////////////////////////////////////////////////
@@ -7915,9 +7915,9 @@ import (
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/base/num"
         "cogentcore.org/core/math32"
-        "cogentcore.org/core/tensor"
         "github.com/emer/emergent/v2/emer"
         "github.com/emer/emergent/v2/weights"
+        "github.com/emer/etensor/tensor"
 )
 
 // Layer implements the Leabra algorithm at the layer level,
@@ -9407,14 +9407,14 @@ import (
 
         "cogentcore.org/core/base/errors"
         "cogentcore.org/core/math32/minmax"
-        "cogentcore.org/core/plot/plotcore"
-        "cogentcore.org/core/tensor/stats/split"
-        "cogentcore.org/core/tensor/stats/stats"
-        "cogentcore.org/core/tensor/table"
         "github.com/emer/emergent/v2/egui"
         "github.com/emer/emergent/v2/elog"
         "github.com/emer/emergent/v2/estats"
         "github.com/emer/emergent/v2/etime"
+        "github.com/emer/etensor/plot/plotcore"
+        "github.com/emer/etensor/tensor/stats/split"
+        "github.com/emer/etensor/tensor/stats/stats"
+        "github.com/emer/etensor/tensor/table"
 )
 
 // LogTestErrors records all errors made across TestTrials, at Test Epoch scope
@@ -9864,8 +9864,8 @@ import (
         "unsafe"
 
         "cogentcore.org/core/base/datasize"
-        "cogentcore.org/core/tensor"
         "github.com/emer/emergent/v2/paths"
+        "github.com/emer/etensor/tensor"
 )
 
 ///////////////////////////////////////////////////////////////////////////
@@ -11241,7 +11241,7 @@ package leabra
 
 import (
         "cogentcore.org/core/math32"
-        "cogentcore.org/core/tensor"
+        "github.com/emer/etensor/tensor"
 )
 
 // note: path.go contains algorithm methods; pathbase.go has infrastructure.
@@ -11708,10 +11708,10 @@ import (
         "cogentcore.org/core/base/indent"
         "cogentcore.org/core/math32"
         "cogentcore.org/core/math32/minmax"
-        "cogentcore.org/core/tensor"
         "github.com/emer/emergent/v2/emer"
         "github.com/emer/emergent/v2/paths"
         "github.com/emer/emergent/v2/weights"
+        "github.com/emer/etensor/tensor"
 )
 
 // note: paths.go contains algorithm methods; pathbase.go has infrastructure.
@@ -13551,7 +13551,7 @@ func (ly *Layer) ActFromGRWPred(ctx *Context) <span class="cov0" title="0">{
                 if nrn.IsOff() </span><span class="cov0" title="0">{
                         continue</span>
                 }
-                <span class="cov0" title="0">nrn.Act = ly.RW.PredRange.ClipValue(nrn.Ge) // clipped linear
+                <span class="cov0" title="0">nrn.Act = ly.RW.PredRange.ClampValue(nrn.Ge) // clipped linear
                 ly.Learn.AvgsFromAct(nrn)</span>
         }
 }
@@ -14188,7 +14188,7 @@ func (sk *ActParams) SpikeVmFromG(nrn *leabra.Neuron) <span class="cov0" title="
         <span class="cov0" title="0">if sk.Noise.Type == leabra.VmNoise </span><span class="cov0" title="0">{
                 nwVm += nrn.Noise
         }</span>
-        <span class="cov0" title="0">nrn.Vm = sk.VmRange.ClipValue(nwVm)</span>
+        <span class="cov0" title="0">nrn.Vm = sk.VmRange.ClampValue(nwVm)</span>
 }
 
 // SpikeActFromVm computes the discrete spiking activation
