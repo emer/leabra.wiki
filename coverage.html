@@ -1174,7 +1174,7 @@ func (ss *Sim) MakeToolbar(p *tree.Plan) <span class="cov0" title="0">{
                 Tooltip: "Opens your browser on the README file that contains instructions for how to run this model.",
                 Active:  egui.ActiveAlways,
                 Func: func() </span><span class="cov0" title="0">{
-                        core.TheApp.OpenURL("https://github.com/emer/leabra/blob/main/examples/ra25/README.md")
+                        core.TheApp.OpenURL("https://github.com/emer/leabra/blob/main/examples/deep_fsa/README.md")
                 }</span>,
         })
 }
@@ -3816,7 +3816,7 @@ func (ss *Sim) NewRun() <span class="cov0" title="0">{
         ctx.Reset()
         ctx.Mode = etime.Train
         ss.Net.InitWeights()
-        ss.InitStats()
+        ss.StatsInit()
         ss.StatCounters()
         ss.Logs.ResetLog(etime.Train, etime.Epoch)
         ss.Logs.ResetLog(etime.Test, etime.Epoch)
@@ -3832,9 +3832,9 @@ func (ss *Sim) TestAll() <span class="cov0" title="0">{
 ////////////////////////////////////////////////////////////////////////
 //                 Stats
 
-// InitStats initializes all the statistics.
+// StatsInit initializes all the statistics.
 // called at start of new run
-func (ss *Sim) InitStats() <span class="cov0" title="0">{
+func (ss *Sim) StatsInit() <span class="cov0" title="0">{
         ss.Stats.SetFloat("SSE", 0.0)
         ss.Stats.SetFloat("DA", 0.0)
         ss.Stats.SetFloat("AbsDA", 0.0)
